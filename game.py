@@ -1,6 +1,7 @@
 import random
 from grid import Grid
 from blocks import *
+import pygame
 
 
 class Game:
@@ -11,6 +12,20 @@ class Game:
         self.next_block = self.get_random_block()
         self.game_over = False
         self.score = 0
+        self.rotate_sound = pygame.mixer.Sound("Sounds/rotate.mp3")
+        self.clear_sound = pygame.mixer.Sound("Sounds/lineclear.mp3")
+
+        self.play_theme_music()
+
+    def play_theme_music(self):
+        pygame.mixer.music.stop()
+        pygame.mixer.music.load("Sounds/theme.mp3")
+        pygame.mixer.music.play(-1)
+
+    def play_game_over_music(self):
+        pygame.mixer.music.stop()
+        pygame.mixer.music.load("Sounds/gameover.mp3")
+        pygame.mixer.music.play(0)
 
     def update_score(self, lines_cleared, move_down_points):
         if lines_cleared == 1:
@@ -56,9 +71,12 @@ class Game:
         self.current_block = self.next_block
         self.next_block = self.get_random_block()
         rows_cleared = self.grid.clear_full_rows()
+        if rows_cleared > 0:
+            self.clear_sound.play()
         self.update_score(rows_cleared, 0)
         if self.block_fits() == False:
             self.game_over = True
+            self.play_game_over_music()
 
     def reset(self):
         self.grid.reset()
@@ -67,6 +85,7 @@ class Game:
         self.next_block = self.get_random_block()
         self.game_over = False
         self.score = 0
+        self.play_theme_music()
 
     def block_fits(self):
         tiles = self.current_block.get_cell_positions()
@@ -79,6 +98,8 @@ class Game:
         self.current_block.rotate()
         if self.block_inside() == False or self.block_fits() == False:
             self.current_block.undo_rotation()
+        else:
+            self.rotate_sound.play()
 
     def block_inside(self):
         tiles = self.current_block.get_cell_positions()
