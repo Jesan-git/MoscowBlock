@@ -1,7 +1,14 @@
+import os
 import random
-from grid import Grid
-from blocks import *
+import sys
 import pygame
+from blocks import *
+from grid import Grid
+
+
+def resource_path(relative_path):
+    base_path = getattr(sys, "_MEIPASS", os.path.abspath("."))
+    return os.path.join(base_path, relative_path)
 
 
 class Game:
@@ -12,19 +19,19 @@ class Game:
         self.next_block = self.get_random_block()
         self.game_over = False
         self.score = 0
-        self.rotate_sound = pygame.mixer.Sound("Sounds/rotate.mp3")
-        self.clear_sound = pygame.mixer.Sound("Sounds/lineclear.mp3")
+        self.rotate_sound = pygame.mixer.Sound(resource_path("Sounds/rotate.mp3"))
+        self.clear_sound = pygame.mixer.Sound(resource_path("Sounds/lineclearS.mp3"))
 
         self.play_theme_music()
 
     def play_theme_music(self):
         pygame.mixer.music.stop()
-        pygame.mixer.music.load("Sounds/theme.mp3")
+        pygame.mixer.music.load(resource_path("Sounds/theme.mp3"))
         pygame.mixer.music.play(-1)
 
     def play_game_over_music(self):
         pygame.mixer.music.stop()
-        pygame.mixer.music.load("Sounds/gameover.mp3")
+        pygame.mixer.music.load(resource_path("Sounds/gameover.mp3"))
         pygame.mixer.music.play(0)
 
     def update_score(self, lines_cleared, move_down_points):
