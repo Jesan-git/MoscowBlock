@@ -7,6 +7,9 @@ class Colors:
     cyan = (21, 204, 209)
     blue = (13, 64, 216)
     yellow = (242, 234, 4)
+    white = (255, 255, 255)
+    dark_blue = (44, 44, 127)
+    light_blue = (59, 85, 162)
 
     @classmethod
     def get_cell_colors(cls):

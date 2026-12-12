@@ -61,8 +61,8 @@ class Grid:
             for column in range(self.num_cols):
                 cell_value = self.grid[row][column]
                 cell_rect = pygame.Rect(
-                    column * self.cell_size + 1,
-                    row * self.cell_size + 1,
+                    column * self.cell_size + 11,
+                    row * self.cell_size + 11,
                     self.cell_size - 1,
                     self.cell_size - 1,
                 )
