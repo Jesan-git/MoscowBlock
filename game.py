@@ -20,7 +20,7 @@ class Game:
         self.game_over = False
         self.score = 0
         self.rotate_sound = pygame.mixer.Sound(resource_path("Sounds/rotate.mp3"))
-        self.clear_sound = pygame.mixer.Sound(resource_path("Sounds/lineclearS.mp3"))
+        self.clear_sound = pygame.mixer.Sound(resource_path("Sounds/lineclear.mp3"))
 
         self.play_theme_music()
 
