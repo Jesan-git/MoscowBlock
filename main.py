@@ -23,18 +23,18 @@ while True:
             pygame.quit()
             sys.exit()
         if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_LEFT:
+            if event.key == pygame.K_LEFT and game.game_over == False:
                 game.move_left()
-            if event.key == pygame.K_RIGHT:
+            if event.key == pygame.K_RIGHT and game.game_over == False:
                 game.move_right()
-            if event.key == pygame.K_UP:
+            if event.key == pygame.K_UP and game.game_over == False:
                 game.rotate()
 
     keys = pygame.key.get_pressed()
     current_time = pygame.time.get_ticks()
     interval = fast_fall_interval if keys[pygame.K_DOWN] else normal_fall_interval
 
-    if current_time - last_fall_time >= interval:
+    if current_time - last_fall_time >= interval and game.game_over == False:
         game.move_down()
         last_fall_time = current_time
 
