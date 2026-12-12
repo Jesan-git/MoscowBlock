@@ -11,11 +11,11 @@ screen = pygame.display.set_mode((300, 600))
 pygame.display.set_caption("Python Tetris")
 
 clock = pygame.time.Clock()
-
 game = Game()
 
-GAME_UPDATE = pygame.USEREVENT
-pygame.time.set_timer(GAME_UPDATE, 300)
+normal_fall_interval = 500  # ms entre caídas normales
+fast_fall_interval = 25     # ms entre caídas al mantener DOWN
+last_fall_time = pygame.time.get_ticks()
 
 while True:
     for event in pygame.event.get():
@@ -27,12 +27,16 @@ while True:
                 game.move_left()
             if event.key == pygame.K_RIGHT:
                 game.move_right()
-            if event.key == pygame.K_DOWN:
-                game.move_down()
             if event.key == pygame.K_UP:
                 game.rotate()
-        if event.type == GAME_UPDATE:
-            game.move_down()
+
+    keys = pygame.key.get_pressed()
+    current_time = pygame.time.get_ticks()
+    interval = fast_fall_interval if keys[pygame.K_DOWN] else normal_fall_interval
+
+    if current_time - last_fall_time >= interval:
+        game.move_down()
+        last_fall_time = current_time
 
     # Draw the game screen
     screen.fill(dark_blue)
