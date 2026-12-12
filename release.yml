@@ -1,0 +1,79 @@
+name: Build Tetris Releases
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsdl2-mixer-2.0-0 wget file
+          python -m pip install --upgrade pip
+          pip install pygame-ce pyinstaller
+
+      - name: Build with PyInstaller
+        run: |
+          pyinstaller --noconfirm --onedir --name Tetris --add-data "Sounds:Sounds" main.py
+
+      - name: Package Linux archive
+        run: |
+          tar -czf Tetris-linux-x86_64.tar.gz -C dist Tetris
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-build
+          path: Tetris-linux-x86_64.tar.gz
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Windows dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pygame-ce pyinstaller
+
+      - name: Build Windows exe
+        run: |
+          pyinstaller --noconfirm --onefile --windowed --name Tetris --add-data "Sounds;Sounds" main.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-build
+          path: dist/Tetris.exe
+
+  publish-release:
+    needs: [build-linux, build-windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/linux-build/Tetris-linux-x86_64.tar.gz
+            artifacts/windows-build/Tetris.exe
